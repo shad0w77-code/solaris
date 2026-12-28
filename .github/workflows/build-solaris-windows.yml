@@ -80,6 +80,7 @@ jobs:
             mingw-w64-ucrt-x86_64-cppwinrt
             mingw-w64-ucrt-x86_64-curl-winssl
             mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-libatomic
             mingw-w64-ucrt-x86_64-libjpeg-turbo
             mingw-w64-ucrt-x86_64-libpng
             mingw-w64-ucrt-x86_64-libwebp
