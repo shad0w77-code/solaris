@@ -907,6 +907,9 @@ namespace statefile {
     add_file_if_in_root(config_files, config_roots, config::sunshine.credentials_file);
 
     static constexpr std::string_view known_config_files[] {
+      "solaris_state.json"sv,
+      "solaris_state.json.bak"sv,
+      "solaris.conf"sv,
       "sunshine_state.json"sv,
       "sunshine_state.json.bak"sv,
       "vibeshine_state.json"sv,

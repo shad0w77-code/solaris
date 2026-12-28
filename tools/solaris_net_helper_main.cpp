@@ -31,13 +31,32 @@ namespace {
   HANDLE g_stop_event = nullptr;
 
   void open_solaris_webui() {
-    ShellExecuteW(nullptr, L"open", L"https://localhost:47990/v2/", nullptr, nullptr, SW_SHOWNORMAL);
+    ShellExecuteW(nullptr, L"open", L"https://localhost:47990/", nullptr, nullptr, SW_SHOWNORMAL);
+  }
+
+  const wchar_t *active_service_name() {
+    SC_HANDLE scm = OpenSCManagerW(nullptr, nullptr, SC_MANAGER_CONNECT);
+    if (!scm) return L"SolarisService";
+    SC_HANDLE svc = OpenServiceW(scm, L"SolarisService", SERVICE_QUERY_STATUS);
+    if (svc) {
+      CloseServiceHandle(svc);
+      CloseServiceHandle(scm);
+      return L"SolarisService";
+    }
+    svc = OpenServiceW(scm, L"ApolloService", SERVICE_QUERY_STATUS);
+    if (svc) {
+      CloseServiceHandle(svc);
+      CloseServiceHandle(scm);
+      return L"ApolloService";
+    }
+    CloseServiceHandle(scm);
+    return L"SolarisService";
   }
 
   bool is_solaris_service_running() {
     SC_HANDLE scm = OpenSCManagerW(nullptr, nullptr, SC_MANAGER_CONNECT);
     if (!scm) return false;
-    SC_HANDLE svc = OpenServiceW(scm, L"ApolloService", SERVICE_QUERY_STATUS);
+    SC_HANDLE svc = OpenServiceW(scm, active_service_name(), SERVICE_QUERY_STATUS);
     bool running = false;
     if (svc) {
       SERVICE_STATUS status {};
@@ -164,16 +183,20 @@ namespace {
           case IDM_OPEN_UI:
             open_solaris_webui();
             break;
-          case IDM_RESTART_SVC:
-            run_service_action(L"Restart-Service -Name 'ApolloService' -Force");
+          case IDM_RESTART_SVC: {
+            std::wstring cmd = L"Restart-Service -Name '";
+            cmd += active_service_name();
+            cmd += L"' -Force";
+            run_service_action(cmd.c_str());
             break;
-          case IDM_TOGGLE_SVC:
-            if (is_solaris_service_running()) {
-              run_service_action(L"Stop-Service -Name 'ApolloService' -Force");
-            } else {
-              run_service_action(L"Start-Service -Name 'ApolloService'");
-            }
+          }
+          case IDM_TOGGLE_SVC: {
+            std::wstring cmd = is_solaris_service_running() ? L"Stop-Service -Name '" : L"Start-Service -Name '";
+            cmd += active_service_name();
+            cmd += is_solaris_service_running() ? L"' -Force" : L"'";
+            run_service_action(cmd.c_str());
             break;
+          }
           case IDM_EXIT:
             PostQuitMessage(0);
             break;

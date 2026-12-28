@@ -44,7 +44,7 @@ int wmain(int argc, wchar_t **argv) {
       return 125;
     }
     std::wstring dll(path);
-    dll = dll.substr(0, dll.find_last_of(L"\\") + 1) + L"vibepollo_dualsense_audio.dll";
+    dll = dll.substr(0, dll.find_last_of(L"\\") + 1) + L"solaris-dualsense-audio.dll";
     const auto library = LoadLibraryExW(dll.c_str(), nullptr, LOAD_WITH_ALTERED_SEARCH_PATH);
     const auto prepare = library ? reinterpret_cast<DWORD(WINAPI *)(const wchar_t *, const wchar_t *, BOOL)>(GetProcAddress(library, "VibepolloHapticsPreparePlaynite")) : nullptr;
     if (!prepare || !prepare(mapping, directory, TRUE)) {
@@ -97,7 +97,7 @@ int wmain(int argc, wchar_t **argv) {
     return 125;
   }
   std::wstring dll(path);
-  dll = dll.substr(0, dll.find_last_of(L"\\") + 1) + L"vibepollo_dualsense_audio.dll";
+  dll = dll.substr(0, dll.find_last_of(L"\\") + 1) + L"solaris-dualsense-audio.dll";
   const auto game_command = argv[playnite ? 2 : 1];
   std::vector<wchar_t> command(game_command, game_command + wcslen(game_command) + 1);
   STARTUPINFOW startup {sizeof(startup)};

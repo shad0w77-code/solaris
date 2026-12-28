@@ -14,7 +14,7 @@ namespace display_helper_ipc {
       if (arg.starts_with("--ipc-pipe=")) {
         if (name) return std::nullopt;
         const auto value = arg.substr(11);
-        constexpr std::string_view prefix = "sunshine_display_helper_";
+        constexpr std::string_view prefix = "solaris_display_helper_";
         if (!value.starts_with(prefix) || value.size() != prefix.size() + 36) return std::nullopt;
         for (std::size_t j = 0; j < 36; ++j) {
           const char ch = value[prefix.size() + j];

@@ -143,7 +143,7 @@ namespace platf::dualsense_audio {
       return {};
     }
     std::wstring dll(path);
-    dll = dll.substr(0, dll.find_last_of(L"\\") + 1) + L"tools\\vibepollo_dualsense_audio.dll";
+    dll = dll.substr(0, dll.find_last_of(L"\\") + 1) + L"tools\\solaris-dualsense-audio.dll";
     return GetFileAttributesW(dll.c_str()) == INVALID_FILE_ATTRIBUTES ? std::string {} : utf_utils::to_utf8(dll);
   }
 
@@ -169,7 +169,7 @@ namespace platf::dualsense_audio {
       return {};
     }
     std::wstring helper(path);
-    helper = helper.substr(0, helper.find_last_of(L"\\") + 1) + L"tools\\vibepollo_dualsense_haptics.exe";
+    helper = helper.substr(0, helper.find_last_of(L"\\") + 1) + L"tools\\solaris-dualsense-haptics.exe";
     if (GetFileAttributesW(helper.c_str()) == INVALID_FILE_ATTRIBUTES) {
       return {};
     }

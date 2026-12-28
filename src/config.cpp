@@ -1020,7 +1020,7 @@ namespace config {
     CERTIFICATE_FILE,
 
     platf::get_host_name(),  // sunshine_name,
-    "sunshine_state.json"s,  // file_state
+    "solaris_state.json"s,  // file_state
     "vibeshine_state.json"s,  // vibeshine_file_state
     {},  // external_ip
   };
@@ -1088,11 +1088,11 @@ namespace config {
 
   namespace {
     #ifdef __linux__
-    constexpr std::string_view default_config_filename = "vibepollo.conf";
-    constexpr std::string_view default_log_filename = "vibepollo.log";
+    constexpr std::string_view default_config_filename = "solaris.conf";
+    constexpr std::string_view default_log_filename = "solaris.log";
     #else
-    constexpr std::string_view default_config_filename = "sunshine.conf";
-    constexpr std::string_view default_log_filename = "sunshine.log";
+    constexpr std::string_view default_config_filename = "solaris.conf";
+    constexpr std::string_view default_log_filename = "solaris.log";
     #endif
 
     int default_min_log_level() {
@@ -2524,6 +2524,23 @@ namespace config {
       // Create appdata folder if it does not exist
       file_handler::make_directory(platf::appdata().string());
 
+      // Migrate legacy config/state files seamlessly if Solaris files do not exist yet
+      if (!fs::exists(sunshine.config_file)) {
+        const fs::path legacy_cfg = fs::path {sunshine.config_file}.parent_path() / "sunshine.conf";
+        std::error_code ec;
+        if (fs::exists(legacy_cfg, ec)) {
+          fs::copy_file(legacy_cfg, sunshine.config_file, fs::copy_options::skip_existing, ec);
+        }
+      }
+      {
+        const fs::path state_path = platf::appdata() / "solaris_state.json";
+        const fs::path legacy_state = platf::appdata() / "sunshine_state.json";
+        std::error_code ec;
+        if (!fs::exists(state_path, ec) && fs::exists(legacy_state, ec)) {
+          fs::copy_file(legacy_state, state_path, fs::copy_options::skip_existing, ec);
+        }
+      }
+
       // Create empty config file if it does not exist
       if (!fs::exists(sunshine.config_file)) {
         auto cfg_file = std::ofstream {sunshine.config_file};
@@ -2565,7 +2582,7 @@ namespace config {
     // so that service instance will do the work instead.
 
     if (!config_loaded && !shortcut_launch) {
-      BOOST_LOG(fatal) << "To relaunch Apollo successfully, use the shortcut in the Start Menu. Do not run sunshine.exe manually."sv;
+      BOOST_LOG(fatal) << "To relaunch Solaris successfully, use the Solaris service or shortcut. Do not run Solaris.exe manually."sv;
       std::this_thread::sleep_for(10s);
 #else
     if (!config_loaded) {

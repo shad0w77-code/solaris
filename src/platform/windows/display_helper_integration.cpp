@@ -809,7 +809,7 @@ namespace {
 
     if (Process32FirstW(snapshot, &entry)) {
       do {
-        if (_wcsicmp(entry.szExeFile, L"sunshine_display_helper.exe") == 0 &&
+        if (_wcsicmp(entry.szExeFile, L"solaris-display-helper.exe") == 0 &&
             entry.th32ProcessID != GetCurrentProcessId()) {
           targets.push_back(entry.th32ProcessID);
         }
@@ -1791,11 +1791,11 @@ namespace {
     }
     std::filesystem::path exe_path(module_path);
     std::filesystem::path dir = exe_path.parent_path();
-    std::filesystem::path helper = dir / L"tools" / L"sunshine_display_helper.exe";
+    std::filesystem::path helper = dir / L"tools" / L"solaris-display-helper.exe";
 
     if (!std::filesystem::exists(helper)) {
       BOOST_LOG(warning) << "Display helper not found at: " << platf::to_utf8(helper.wstring())
-                         << ". Ensure the tools subdirectory is present and contains sunshine_display_helper.exe.";
+                         << ". Ensure the tools subdirectory is present and contains solaris-display-helper.exe.";
       return false;
     }
 
@@ -1805,7 +1805,7 @@ namespace {
       note_helper_start_failure("private IPC endpoint name generation failure");
       return false;
     }
-    const std::string private_pipe_name = "sunshine_display_helper_" + endpoint_guid.substr(1, 36);
+    const std::string private_pipe_name = "solaris_display_helper_" + endpoint_guid.substr(1, 36);
     platf::dxgi::NamedPipeFactory endpoint_factory;
     endpoint_factory.set_first_pipe_instance_only();
     if (platf::is_running_as_system()) {

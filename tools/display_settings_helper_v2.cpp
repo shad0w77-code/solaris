@@ -652,7 +652,7 @@ int run_v2_helper(int argc, char *argv[]) {
 
   // Initialize logging early so we can log singleton conflicts and other early exits
   const auto log_dir = display_helper_paths::compute_log_dir();
-  const auto log_file = log_dir / L"sunshine_display_helper.log";
+  const auto log_file = log_dir / L"solaris-display-helper.log";
   const int min_log_level = log_level_override.value_or(2);
   auto log_guard = logging::init(min_log_level, log_file);
 

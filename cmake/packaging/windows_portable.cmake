@@ -1,13 +1,17 @@
 # ZIP packages use the same installed runtime as the MSI, with an as-caller
 # launcher and a clean profile for physical-display capture.
-set(SUNSHINE_PORTABLE_EXECUTABLES sunshine.exe tools/dxgi-info.exe tools/audio-info.exe)
-foreach(_portable_target IN ITEMS playnite-launcher sunshine_wgc_capture sunshine_display_helper vibepollo_dualsense_haptics)
-    if(TARGET "${_portable_target}")
-        list(APPEND SUNSHINE_PORTABLE_EXECUTABLES "tools/${_portable_target}.exe")
-    endif()
+set(SUNSHINE_PORTABLE_EXECUTABLES Solaris.exe tools/dxgi-info.exe tools/audio-info.exe)
+foreach(_portable_file IN ITEMS
+        playnite-launcher
+        solaris-wgc-capture
+        solaris-display-helper
+        solaris-end-stream-hotkey
+        solaris-dualsense-haptics
+        solaris-net-helper)
+    list(APPEND SUNSHINE_PORTABLE_EXECUTABLES "tools/${_portable_file}.exe")
 endforeach()
 
-set(SUNSHINE_PORTABLE_LIBRARIES tools/vibepollo_dualsense_audio.dll)
+set(SUNSHINE_PORTABLE_LIBRARIES tools/solaris-dualsense-audio.dll)
 set(_portable_runtime_files "${ZLIB}" ${SUNSHINE_TRUEHDR_RUNTIME_FILES})
 if(WEBRTC_RUNTIME_DLL)
     list(APPEND _portable_runtime_files "${WEBRTC_RUNTIME_DLL}")
@@ -73,7 +77,6 @@ set(SUNSHINE_PORTABLE_REQUIRED_FILES
     assets/desktop.png
     assets/steam.png
     assets/web/index.html
-    assets/web/v2/index.html
     assets/shaders/directx/cursor_vs.hlsl
     plugins/playnite/SunshinePlaynite/extension.yaml
     plugins/playnite/SunshinePlaynite/${_portable_plugin_filename}

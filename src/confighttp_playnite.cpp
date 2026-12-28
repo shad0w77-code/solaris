@@ -732,7 +732,7 @@ namespace confighttp {
   bool read_helper_log(const std::string &source, std::string &out) {
     std::string base_name;
     if (source == "display_helper") {
-      base_name = "sunshine_display_helper";
+      base_name = "solaris-display-helper";
     } else if (source == "playnite") {
       base_name = "sunshine_playnite";
     } else if (source == "playnite_launcher") {
@@ -958,7 +958,7 @@ namespace confighttp {
         collection.add_file(p, p.filename().string());
       }
       {
-        std::filesystem::path p = base / L"sunshine_display_helper.log";
+        std::filesystem::path p = base / L"solaris-display-helper.log";
         collection.add_file(p, p.filename().string());
       }
       {
@@ -971,7 +971,7 @@ namespace confighttp {
         "sunshine_playnite_launcher-",
         "sunshine_playnite-",
         "sunshine_launcher-",
-        "sunshine_display_helper-",
+        "solaris-display-helper-",
         "sunshine_wgc_helper-",
       };
       add_session_logs_with_prefixes(base / L"logs", helper_log_prefixes);
@@ -1109,9 +1109,9 @@ namespace confighttp {
   };
 
   static const std::array<CrashDumpTarget, 4> kCrashDumpTargets = {{
-    {"sunshine.exe", L"sunshine.exe."},
-    {"sunshine_display_helper.exe", L"sunshine_display_helper.exe."},
-    {"sunshine_wgc_capture.exe", L"sunshine_wgc_capture.exe."},
+    {"solaris.exe", L"solaris.exe."},
+    {"solaris-display-helper.exe", L"solaris-display-helper.exe."},
+    {"solaris-wgc-capture.exe", L"solaris-wgc-capture.exe."},
     {"playnite-launcher.exe", L"playnite-launcher.exe."},
   }};
 
@@ -1306,7 +1306,7 @@ namespace confighttp {
   }
 
   static bool is_sunshine_process(const std::string &process_lower) {
-    return process_lower == "sunshine.exe";
+    return process_lower == "solaris.exe";
   }
 
   static bool read_text_file_best_effort(const std::filesystem::path &p, std::string &out_utf8) {

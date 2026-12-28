@@ -1622,10 +1622,10 @@ namespace confighttp {
     }
 
     const bool is_v2_route = path_view == "/v2" || path_view.starts_with("/v2/");
-    const bool is_v2_static_path = path_view == "/v2/assets" || path_view.starts_with("/v2/assets/") ||
-                                   path_view == "/v2/images" || path_view.starts_with("/v2/images/");
-    if (is_v2_static_path) {
-      not_found(response, request);
+    if (is_v2_route) {
+      SimpleWeb::CaseInsensitiveMultimap headers;
+      headers.emplace("Location", "/");
+      response->write(SimpleWeb::StatusCode::redirection_moved_permanently, "", headers);
       return;
     }
 
@@ -1635,7 +1635,7 @@ namespace confighttp {
       not_found(response, request);
       return;
     }
-    serve_web_file(std::move(response), std::move(request), is_v2_route ? "v2/index.html" : "index.html");
+    serve_web_file(std::move(response), std::move(request), "index.html");
   }
 
   /**
@@ -1646,7 +1646,7 @@ namespace confighttp {
   void getFaviconImage(resp_https_t response, req_https_t request) {
     print_req(request);
 
-    std::ifstream in(WEB_DIR "images/apollo.ico", std::ios::binary);
+    std::ifstream in(WEB_DIR "images/solaris.ico", std::ios::binary);
     SimpleWeb::CaseInsensitiveMultimap headers;
     headers.emplace("Content-Type", "image/x-icon");
     headers.emplace("X-Frame-Options", "DENY");
@@ -1665,7 +1665,7 @@ namespace confighttp {
   void getApolloLogoImage(resp_https_t response, req_https_t request) {
     print_req(request);
 
-    std::ifstream in(WEB_DIR "images/logo-apollo-45.png", std::ios::binary);
+    std::ifstream in(WEB_DIR "images/solaris-logo-45.png", std::ios::binary);
     SimpleWeb::CaseInsensitiveMultimap headers;
     headers.emplace("Content-Type", "image/png");
     headers.emplace("X-Frame-Options", "DENY");
@@ -4851,7 +4851,7 @@ namespace confighttp {
       }
       SimpleWeb::CaseInsensitiveMultimap headers;
       headers.emplace("Content-Type", "application/zip");
-      headers.emplace("Content-Disposition", "attachment; filename=\"vibepollo_logs.zip\"");
+      headers.emplace("Content-Disposition", "attachment; filename=\"solaris_logs.zip\"");
       headers.emplace("Cache-Control", "no-store");
       headers.emplace("X-Frame-Options", "DENY");
       headers.emplace("Content-Security-Policy", "frame-ancestors 'none';");
@@ -6404,8 +6404,7 @@ namespace confighttp {
     // Static browser assets are public; every state-changing API below still
     // passes through the existing authentication and CSRF gates.
     server.resource["^/(assets|images)/.+$"]["GET"] = getWebAsset;
-    server.resource["^/v2/(assets|images)/.+$"]["GET"] = getWebAsset;
-    server.resource["^/v2/[^/]+\\.webmanifest$"]["GET"] = getWebAsset;
+    server.resource["^/[^/]+\\.webmanifest$"]["GET"] = getWebAsset;
     server.default_resource["GET"] = getWebUi;
     thread_pool_util::ThreadPool blocking_route_pool;
     blocking_route_pool.start(1);

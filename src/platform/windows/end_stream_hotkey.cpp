@@ -147,7 +147,7 @@ namespace {
       return false;
     }
     const auto directory = std::filesystem::path(executable.data()).parent_path();
-    const auto helper = directory / L"tools" / L"sunshine_end_stream_hotkey.exe";
+    const auto helper = directory / L"tools" / L"solaris-end-stream-hotkey.exe";
     const std::wstring command = L"\"" + helper.wstring() + L"\" \"" + pipe_name + L"\" " +
                                  std::to_wstring(GetCurrentProcessId()) + L" " + std::to_wstring(config.key) + L" " + std::to_wstring(config.modifiers);
     std::error_code error;

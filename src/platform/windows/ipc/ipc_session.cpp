@@ -366,12 +366,12 @@ namespace platf::dxgi {
       return;
     }
 
-    std::filesystem::path exe_path = mainExeDir / L"tools" / L"sunshine_wgc_capture.exe";
+    std::filesystem::path exe_path = mainExeDir / L"tools" / L"solaris-wgc-capture.exe";
     std::wstring arguments = platf::from_utf8(pipe_guid);
 
     if (!_process_helper->start(exe_path.wstring(), arguments)) {
       auto err = GetLastError();
-      BOOST_LOG(error) << "Failed to start sunshine_wgc_capture executable at: " << exe_path.wstring()
+      BOOST_LOG(error) << "Failed to start solaris-wgc-capture executable at: " << exe_path.wstring()
                        << " (error code: " << err << ")";
       return;
     }

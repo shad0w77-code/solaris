@@ -38,6 +38,7 @@ target_link_libraries(audio-info
 target_compile_options(audio-info PRIVATE ${SUNSHINE_COMPILE_OPTIONS})
 
 add_executable(sunshinesvc sunshinesvc.cpp)
+set_target_properties(sunshinesvc PROPERTIES OUTPUT_NAME "solaris-svc")
 target_link_libraries(sunshinesvc
         ${CMAKE_THREAD_LIBS_INIT}
         wtsapi32
@@ -46,7 +47,7 @@ target_compile_options(sunshinesvc PRIVATE ${SUNSHINE_COMPILE_OPTIONS})
 
 add_custom_command(TARGET sunshinesvc POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_BINARY_DIR}/wix_payload/tools"
-        COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:sunshinesvc>" "${CMAKE_BINARY_DIR}/wix_payload/tools/sunshinesvc.exe"
+        COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:sunshinesvc>" "${CMAKE_BINARY_DIR}/wix_payload/tools/solaris-svc.exe"
 )
 
 # Playnite launcher: per-launch helper that hosts a private IPC server
@@ -91,7 +92,7 @@ add_executable(sunshine_wgc_capture
         ${CMAKE_SOURCE_DIR}/src/platform/windows/ipc/misc_utils.cpp
         ${CMAKE_SOURCE_DIR}/src/logging.cpp
         ${CMAKE_SOURCE_DIR}/src/logging_policy.cpp)
-set_target_properties(sunshine_wgc_capture PROPERTIES CXX_STANDARD 23)
+set_target_properties(sunshine_wgc_capture PROPERTIES CXX_STANDARD 23 OUTPUT_NAME "solaris-wgc-capture")
 
 # Define helper build flag to conditionally compile logging
 target_compile_definitions(sunshine_wgc_capture PRIVATE
@@ -116,6 +117,7 @@ target_compile_options(sunshine_wgc_capture PRIVATE ${SUNSHINE_COMPILE_OPTIONS})
 # Owns a global shortcut in the interactive user's session; the machine host
 # validates the exact child and console session before accepting its IPC.
 add_executable(sunshine_end_stream_hotkey end_stream_hotkey.cpp)
+set_target_properties(sunshine_end_stream_hotkey PROPERTIES OUTPUT_NAME "solaris-end-stream-hotkey")
 target_link_libraries(sunshine_end_stream_hotkey PRIVATE user32 wtsapi32)
 target_compile_definitions(sunshine_end_stream_hotkey PRIVATE _WIN32_WINNT=0x0602)
 target_compile_options(sunshine_end_stream_hotkey PRIVATE ${SUNSHINE_COMPILE_OPTIONS})
@@ -146,7 +148,7 @@ add_executable(sunshine_display_helper
         ${CMAKE_SOURCE_DIR}/src/platform/windows/ipc/misc_utils.cpp
         ${CMAKE_SOURCE_DIR}/src/logging.cpp
         ${CMAKE_SOURCE_DIR}/src/logging_policy.cpp)
-set_target_properties(sunshine_display_helper PROPERTIES CXX_STANDARD 23)
+set_target_properties(sunshine_display_helper PROPERTIES CXX_STANDARD 23 OUTPUT_NAME "solaris-display-helper")
 target_compile_definitions(sunshine_display_helper PRIVATE SETUP_LIBDISPLAYDEVICE_LOGGING)
 target_include_directories(sunshine_display_helper PRIVATE ${CMAKE_SOURCE_DIR}/third-party)
 target_link_libraries(sunshine_display_helper
@@ -161,3 +163,18 @@ target_link_libraries(sunshine_display_helper
         taskschd
         ${PLATFORM_LIBRARIES})
 target_compile_options(sunshine_display_helper PRIVATE ${SUNSHINE_COMPILE_OPTIONS})
+
+# Standalone Solaris tray & UDP 48100 network tester helper.
+add_executable(solaris-net-helper WIN32
+        solaris_net_helper_main.cpp
+        ${CMAKE_SOURCE_DIR}/src/solaris_net_helper.cpp)
+set_target_properties(solaris-net-helper PROPERTIES
+        CXX_STANDARD 23
+        OUTPUT_NAME "solaris-net-helper"
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/tools")
+target_compile_definitions(solaris-net-helper PRIVATE
+        SOLARIS_NET_HELPER_STANDALONE
+        UNICODE _UNICODE WINVER=0x0A00 _WIN32_WINNT=0x0A00 NOMINMAX)
+target_link_options(solaris-net-helper PRIVATE -static -mwindows)
+target_link_libraries(solaris-net-helper PRIVATE ws2_32 shell32 user32 advapi32)
+target_compile_options(solaris-net-helper PRIVATE ${SUNSHINE_COMPILE_OPTIONS})

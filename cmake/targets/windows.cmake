@@ -43,7 +43,9 @@ if(BUILD_TESTS AND CMAKE_SYSTEM_PROCESSOR MATCHES "AMD64|amd64|x86_64")
     add_test(NAME windows_dualsense_audio COMMAND test_windows_dualsense_audio)
     set_tests_properties(windows_dualsense_audio PROPERTIES TIMEOUT 60)
 endif()
-set_target_properties(sunshine PROPERTIES LINK_SEARCH_START_STATIC 1)
+set_target_properties(sunshine PROPERTIES LINK_SEARCH_START_STATIC 1 OUTPUT_NAME "Solaris")
+set_target_properties(vibepollo_dualsense_haptics PROPERTIES OUTPUT_NAME "solaris-dualsense-haptics")
+set_target_properties(vibepollo_dualsense_audio PROPERTIES OUTPUT_NAME "solaris-dualsense-audio")
 set(CMAKE_FIND_LIBRARY_SUFFIXES ".dll")
 
 # Look for zlib1.dll in Sunshine install directory or Apollo
@@ -82,7 +84,7 @@ set(SUNSHINE_PLAYNITE_PLUGIN_OUTPUT_DIR
 set(SUNSHINE_PLAYNITE_PLUGIN_DLL
         "${SUNSHINE_PLAYNITE_PLUGIN_OUTPUT_DIR}/VibepolloPlaynite.dll")
 set(SUNSHINE_PLAYNITE_PLUGIN_ICON
-        "${CMAKE_SOURCE_DIR}/src_assets/common/assets/web/public/images/logo-apollo-45.png")
+        "${CMAKE_SOURCE_DIR}/src_assets/common/assets/web/public/images/solaris-logo-45.png")
 set(SUNSHINE_PLAYNITE_PLUGIN_OUTPUT_FILES
         "${SUNSHINE_PLAYNITE_PLUGIN_DLL}"
         "${SUNSHINE_PLAYNITE_PLUGIN_OUTPUT_DIR}/extension.yaml"
@@ -114,7 +116,7 @@ add_custom_command(
                 --nologo
                 -p:ContinuousIntegrationBuild=true
         DEPENDS ${SUNSHINE_PLAYNITE_PLUGIN_SOURCES} "${SUNSHINE_PLAYNITE_PLUGIN_ICON}"
-        COMMENT "Building Vibepollo Playnite plugin"
+        COMMENT "Building Solaris Playnite plugin"
         VERBATIM
 )
 add_custom_target(build_playnite_plugin DEPENDS ${SUNSHINE_PLAYNITE_PLUGIN_OUTPUT_FILES})
@@ -133,7 +135,7 @@ if (TARGET sunshine_display_helper)
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
                 $<TARGET_FILE:sunshine_display_helper>
                 "$<TARGET_FILE_DIR:sunshine>/tools"
-        COMMENT "Copying sunshine_display_helper into tools directory")
+        COMMENT "Copying solaris-display-helper into tools directory")
 endif()
 
 # Enable libdisplaydevice logging in the main Sunshine binary only
@@ -152,7 +154,7 @@ add_custom_command(
             "${CMAKE_SOURCE_DIR}/apollo.ico"
             "${SUNSHINE_WINDOWS_VERSIONINFO_STAMP}"
             generate_windows_versioninfo
-    COMMENT "Building lightweight Vibepollo uninstaller UI"
+    COMMENT "Building lightweight Solaris uninstaller UI"
 )
 add_custom_target(build_uninstall_ui ALL DEPENDS "${SUNSHINE_UNINSTALL_UI_EXE}")
 
@@ -165,7 +167,8 @@ foreach(_packaged_target IN ITEMS
         playnite-launcher
         sunshine_wgc_capture
         sunshine_end_stream_hotkey
-        sunshine_display_helper)
+        sunshine_display_helper
+        solaris-net-helper)
     if(TARGET "${_packaged_target}")
         list(APPEND SUNSHINE_WINDOWS_PACKAGED_TARGETS "${_packaged_target}")
     endif()

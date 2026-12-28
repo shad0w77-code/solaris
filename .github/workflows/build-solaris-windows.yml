@@ -1,0 +1,349 @@
+name: Build Solaris Windows x64 (Manual)
+
+# Manual dispatch ONLY — never runs on push, pull_request, or schedule.
+on:
+  workflow_dispatch:
+    inputs:
+      update_release:
+        description: 'Atualizar a release v1.0 com o novo Solaris-1.0.0-Windows-x64.zip'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-x64:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+
+      - name: Initialize required Windows submodules
+        shell: bash
+        run: |
+          set -euo pipefail
+          git submodule update --init --depth 1 \
+            third-party/moonlight-common-c \
+            third-party/Simple-Web-Server \
+            third-party/libdisplaydevice \
+            third-party/libvirtualdisplay \
+            third-party/libvirtualgamepad \
+            third-party/nvapi \
+            third-party/nv-codec-headers \
+            third-party/ViGEmClient \
+            third-party/tray \
+            third-party/nanors
+          git -C third-party/moonlight-common-c submodule update --init --depth 1 enet || true
+          git -C third-party/nanors submodule update --init --depth 1 deps/obl || true
+          git -C third-party/libdisplaydevice submodule update --init --recursive --depth 1 || true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Setup MSYS2 UCRT64
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          path-type: inherit
+          install: >-
+            mingw-w64-ucrt-x86_64-toolchain
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-boost
+            mingw-w64-ucrt-x86_64-curl
+            mingw-w64-ucrt-x86_64-openssl
+            mingw-w64-ucrt-x86_64-opus
+            mingw-w64-ucrt-x86_64-sqlite3
+            mingw-w64-ucrt-x86_64-miniupnpc
+            mingw-w64-ucrt-x86_64-minhook
+            mingw-w64-ucrt-x86_64-nlohmann-json
+            mingw-w64-ucrt-x86_64-vulkan-loader
+            mingw-w64-ucrt-x86_64-vulkan-headers
+            mingw-w64-ucrt-x86_64-glslang
+            mingw-w64-ucrt-x86_64-shaderc
+            mingw-w64-ucrt-x86_64-zlib
+            mingw-w64-ucrt-x86_64-ccache
+            mingw-w64-ucrt-x86_64-onevpl
+            mingw-w64-ucrt-x86_64-libidn2
+            mingw-w64-ucrt-x86_64-nghttp2
+            mingw-w64-ucrt-x86_64-nghttp3
+            mingw-w64-ucrt-x86_64-ngtcp2
+            mingw-w64-ucrt-x86_64-brotli
+            mingw-w64-ucrt-x86_64-zstd
+            mingw-w64-ucrt-x86_64-libssh2
+            mingw-w64-ucrt-x86_64-libpsl
+
+      - name: Stage TrueHDR runtime (best-effort)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory -Force -Path "$PWD/build/truehdr-runtime" | Out-Null
+          try {
+            & "$PWD/scripts/download_truehdr_runtime_release.ps1" `
+              -Repository "Nonary/vibeshine_truehdr_runtime" `
+              -Tag "v1.0.0" `
+              -OutDir "$PWD/build/truehdr-runtime" `
+              -GitHubToken "$env:GH_TOKEN"
+          } catch {
+            Write-Warning "TrueHDR runtime download skipped: $_"
+          }
+
+      - name: Stage VHF DualSense Gamepad driver (best-effort)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $out = "$PWD/stage-deps/vhf-gamepad"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          try {
+            & "$PWD/scripts/download_libvirtualgamepad_release.ps1" `
+              -Repository "Nonary/libvirtualgamepad" `
+              -Tag "v0.1.0-beta.10" `
+              -OutDir $out `
+              -ExpectedArchiveSha256 "650cf8281d95d1fb9388f8117cadeab195727e3dcb4105607df45080b15d312c" `
+              -ExpectedSourceRevision "5a3e4d222dd0b87556d4c564eb58b450ab579fb0" `
+              -ExpectedDriverVer "10/29/2026,0.1.0.92" `
+              -ExpectedProtocolVersion 2 `
+              -GitHubToken "$env:GH_TOKEN"
+          } catch {
+            Write-Warning "VHF gamepad driver download skipped: $_"
+          }
+
+      - name: Configure CMake (Solaris Windows x64)
+        shell: msys2 {0}
+        env:
+          BUILD_VERSION: '1.0.0'
+        run: |
+          set -euo pipefail
+          cmake -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_VERSION=1.0.0 \
+            -DBUILD_WERROR=OFF \
+            -DBUILD_TESTS=OFF \
+            -DBUILD_DOCS=OFF \
+            -DSUNSHINE_ENABLE_WEBRTC=OFF \
+            -DSUNSHINE_ENABLE_TRAY=ON \
+            -DSUNSHINE_ENABLE_PYROWAVE=ON \
+            -DBUILD_SUNSHINE_VIRTUAL_DISPLAY_DRIVER=OFF \
+            -DBUILD_VIRTUALDISPLAY_PROBE=OFF \
+            -DBUILD_VIRTUALDISPLAY_TOOLS=OFF \
+            -DBUILD_VIRTUALDISPLAY_VULKAN_LAYER=OFF \
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
+            -DZLIB="C:/msys64/ucrt64/bin/zlib1.dll"
+
+      - name: Build Solaris binaries, tools, Playnite plugin, and WebUI
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          cmake --build build --target \
+            sunshine \
+            web_ui \
+            sunshinesvc \
+            dxgi-info \
+            audio-info \
+            playnite-launcher \
+            sunshine_wgc_capture \
+            sunshine_end_stream_hotkey \
+            sunshine_display_helper \
+            vibepollo_dualsense_haptics \
+            vibepollo_dualsense_audio \
+            solaris-net-helper \
+            build_playnite_plugin
+
+      - name: Stage clean Solaris-1.0.0-Windows-x64 package
+        shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          STAGE="dist-stage/Solaris"
+          rm -rf dist-stage dist
+          mkdir -p "$STAGE/tools" "$STAGE/assets" "$STAGE/scripts" "$STAGE/drivers" "$STAGE/plugins/playnite"
+
+          # Main host binary & runtime DLL
+          cp build/Solaris.exe "$STAGE/"
+          cp /ucrt64/bin/zlib1.dll "$STAGE/"
+
+          # Optional TrueHDR DLLs (if staged)
+          for f in build/truehdr-runtime/*.dll; do
+            [ -f "$f" ] && cp "$f" "$STAGE/"
+          done
+
+          # Tools & helpers (all Solaris-named)
+          for bin in \
+            solaris-svc.exe \
+            solaris-display-helper.exe \
+            solaris-wgc-capture.exe \
+            solaris-end-stream-hotkey.exe \
+            solaris-dualsense-haptics.exe \
+            solaris-dualsense-audio.dll \
+            solaris-net-helper.exe \
+            dxgi-info.exe \
+            audio-info.exe \
+            playnite-launcher.exe; do
+            if [ -f "build/tools/$bin" ]; then
+              cp "build/tools/$bin" "$STAGE/tools/"
+            elif [ -f "build/$bin" ]; then
+              cp "build/$bin" "$STAGE/tools/"
+            else
+              echo "ERROR: Missing required tool binary: $bin"
+              exit 1
+            fi
+          done
+
+          # Strip debug symbols for a compact release
+          strip --strip-unneeded "$STAGE/Solaris.exe" "$STAGE/tools/"*.exe "$STAGE/tools/"*.dll || true
+
+          # Copy assets (excluding legacy web-legacy or v2)
+          cp -r build/assets/* "$STAGE/assets/"
+          rm -rf "$STAGE/assets/web/v2"
+          find "$STAGE/assets/web/images" -type f \( -name 'apollo*' -o -name 'logo-apollo*' \) -delete 2>/dev/null || true
+
+          # Copy Playnite plugin
+          if [ -d build/plugins/playnite/SunshinePlaynite ]; then
+            cp -r build/plugins/playnite/SunshinePlaynite "$STAGE/plugins/playnite/"
+            rm -f "$STAGE/plugins/playnite/SunshinePlaynite/"*.pdb
+          fi
+
+          # Copy signed drivers WITHOUT renaming (preserves Authenticode/catalog signatures)
+          cp -r src_assets/windows/drivers/* "$STAGE/drivers/"
+          if [ -d stage-deps/vhf-gamepad/driver ]; then
+            cp -rf stage-deps/vhf-gamepad/driver "$STAGE/drivers/vhf-gamepad/"
+            [ -d stage-deps/vhf-gamepad/tools ] && cp -rf stage-deps/vhf-gamepad/tools "$STAGE/drivers/vhf-gamepad/"
+            [ -f stage-deps/vhf-gamepad/manifest.json ] && cp -f stage-deps/vhf-gamepad/manifest.json "$STAGE/drivers/vhf-gamepad/"
+          fi
+
+          # Copy Solaris Windows service/firewall/autostart scripts
+          cp src_assets/windows/misc/service/install-service.bat "$STAGE/scripts/"
+          cp src_assets/windows/misc/service/uninstall-service.bat "$STAGE/scripts/"
+          cp src_assets/windows/misc/autostart/autostart-service.bat "$STAGE/scripts/"
+          cp src_assets/windows/misc/firewall/add-firewall-rule.bat "$STAGE/scripts/"
+          cp src_assets/windows/misc/firewall/delete-firewall-rule.bat "$STAGE/scripts/"
+
+          # Copy icon beside tray helper & root
+          cp src_assets/common/assets/web/public/images/solaris.ico "$STAGE/"
+          cp src_assets/common/assets/web/public/images/solaris.ico "$STAGE/tools/"
+
+          # Docs & license
+          cp LICENSE "$STAGE/"
+          [ -f README.md ] && cp README.md "$STAGE/"
+          [ -f packaging/windows/dualsense_usbip_NOTICES.txt ] && {
+            mkdir -p "$STAGE/licenses"
+            cp packaging/windows/dualsense_usbip_NOTICES.txt "$STAGE/licenses/"
+          }
+
+          echo "=== Staged Solaris files ==="
+          find "$STAGE" -maxdepth 3 | sort
+
+      - name: Create and validate ZIP archive
+        run: |
+          New-Item -ItemType Directory -Force -Path "$PWD/dist" | Out-Null
+          $zipPath = "$PWD/dist/Solaris-1.0.0-Windows-x64.zip"
+          Compress-Archive -Path "$PWD/dist-stage/Solaris" -DestinationPath $zipPath -CompressionLevel Optimal -Force
+
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $zip = [System.IO.Compression.ZipFile]::OpenRead($zipPath)
+          try {
+            $entries = @($zip.Entries | ForEach-Object { $_.FullName.Replace('\', '/') })
+          } finally {
+            $zip.Dispose()
+          }
+
+          $required = @(
+            'Solaris/Solaris.exe',
+            'Solaris/tools/solaris-svc.exe',
+            'Solaris/tools/solaris-display-helper.exe',
+            'Solaris/tools/solaris-wgc-capture.exe',
+            'Solaris/tools/solaris-end-stream-hotkey.exe',
+            'Solaris/tools/solaris-dualsense-haptics.exe',
+            'Solaris/tools/solaris-dualsense-audio.dll',
+            'Solaris/tools/solaris-net-helper.exe',
+            'Solaris/assets/web/index.html',
+            'Solaris/scripts/install-service.bat'
+          )
+          foreach ($req in $required) {
+            if ($req -notin $entries) {
+              throw "Missing required archive entry: $req"
+            }
+          }
+
+          $bannedPatterns = @(
+            '(^|/)sunshine\.exe$',
+            '(^|/)sunshinesvc\.exe$',
+            '(^|/)libwebrtc\.dll$',
+            '(^|/)assets/web/v2/',
+            '(^|/)config/',
+            '(^|/)uninstall\.exe$',
+            'sunshine_state\.json',
+            'solaris_state\.json'
+          )
+          foreach ($entry in $entries) {
+            foreach ($pat in $bannedPatterns) {
+              if ($entry -match $pat) {
+                throw "Banned entry found in release archive: $entry (matched $pat)"
+              }
+            }
+          }
+
+          $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zipPath).Hash.ToLowerInvariant()
+          "$hash  Solaris-1.0.0-Windows-x64.zip" | Set-Content -Encoding ASCII "$PWD/dist/SHA256SUMS.txt"
+          Write-Host "Archive verified OK: $zipPath ($((Get-Item $zipPath).Length) bytes, sha256=$hash)"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Solaris-1.0.0-Windows-x64
+          path: |
+            dist/Solaris-1.0.0-Windows-x64.zip
+            dist/SHA256SUMS.txt
+          retention-days: 30
+
+      - name: Update GitHub Release v1.0
+        if: ${{ inputs.update_release }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = @"
+          ## Solaris 1.0.0 (Windows x64 — Rebrand Completo)
+
+          Host de GameStream de baixa latência para **Eclipse** (PS5, Android e Windows), agora com **rebrand completo** dos executáveis, serviço Windows, WebUI e scripts.
+
+          ### O que mudou neste build
+          - **Executáveis renomeados nativamente em C++ / CMake:**
+            - ``Solaris.exe`` (host principal com ícone Solaris e metadados VERSIONINFO)
+            - ``tools/solaris-svc.exe`` (serviço Windows ``SolarisService``)
+            - ``tools/solaris-display-helper.exe``
+            - ``tools/solaris-wgc-capture.exe``
+            - ``tools/solaris-end-stream-hotkey.exe``
+            - ``tools/solaris-dualsense-haptics.exe`` / ``tools/solaris-dualsense-audio.dll``
+            - ``tools/solaris-net-helper.exe`` (ícone na barra + respondedor UDP 48100)
+          - **WebUI única na raiz ``/``:** removida duplicação ``/v2/`` e imagens antigas ``apollo-*``.
+          - **Mais leve:** compilado sem ``libwebrtc.dll`` (``-DSUNSHINE_ENABLE_WEBRTC=OFF``).
+          - **Drivers assinados preservados em ``drivers/``** com seus nomes originais para manter as assinaturas digitais do Windows válidas (incluindo suporte DualSense VHF).
+          - **Migração automática:** ao iniciar, copia automaticamente ``config/sunshine.conf`` → ``solaris.conf`` e ``sunshine_state.json`` → ``solaris_state.json`` se existirem.
+
+          ### Como instalar / atualizar
+          1. Extraia ``Solaris-1.0.0-Windows-x64.zip`` (ex.: ``C:\Program Files\Solaris``) mantendo sua pasta ``config\`` se estiver atualizando.
+          2. Execute ``scripts\install-service.bat`` como Administrador (remove o serviço legado ``ApolloService`` e registra/inicia ``SolarisService``).
+          3. Execute ``scripts\add-firewall-rule.bat`` como Administrador para liberar ``Solaris.exe`` e a porta ``UDP 48100``.
+          4. Para controle **DualSense** nativo no PS5/PC, defina ``gamepad = vhf`` em ``config\solaris.conf`` (ou pela WebUI) e reinicie o serviço.
+          "@
+          $notes | Set-Content -Encoding UTF8 "$PWD/dist/RELEASE_NOTES.md"
+          gh release upload v1.0 "$PWD/dist/Solaris-1.0.0-Windows-x64.zip" "$PWD/dist/SHA256SUMS.txt" --clobber
+          gh release edit v1.0 --title "Solaris 1.0.0 (Windows x64)" --notes-file "$PWD/dist/RELEASE_NOTES.md"

@@ -1,6 +1,6 @@
 @echo off
 
-set RULE_NAME=Apollo
-
-rem Delete the rule
-netsh advfirewall firewall delete rule name=%RULE_NAME%
+rem Delete Solaris and legacy Apollo firewall rules
+netsh advfirewall firewall delete rule name=Solaris
+netsh advfirewall firewall delete rule name="Solaris Net Helper (UDP 48100)"
+netsh advfirewall firewall delete rule name=Apollo >nul 2>&1

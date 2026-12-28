@@ -80,7 +80,7 @@ namespace confighttp {
       statefile::migrate_recent_state_keys();
       return statefile::vibeshine_state_path();
 #else
-      return "sunshine_state.json";
+      return "solaris_state.json";
 #endif
     }
 

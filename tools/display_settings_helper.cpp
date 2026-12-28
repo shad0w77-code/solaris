@@ -6309,7 +6309,7 @@ int run_legacy_helper(int argc, char *argv[]) {
 
   const auto logdir = compute_log_dir();
   const auto snapshot_dir = compute_snapshot_dir();
-  const auto logfile = (logdir / L"sunshine_display_helper.log");
+  const auto logfile = (logdir / L"solaris-display-helper.log");
   auto _log_guard = logging::init(2 /*info*/, logfile);
   if (snapshot_dir.empty()) {
     BOOST_LOG(error) << "Display helper: refusing SYSTEM startup because the shared snapshot directory is not already private.";

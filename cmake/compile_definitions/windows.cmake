@@ -68,9 +68,9 @@ set(SUNSHINE_WINDOWS_VDISPLAY_SOURCES
         "${CMAKE_SOURCE_DIR}/src/platform/windows/virtual_display_sunshine.cpp"
         "${CMAKE_SOURCE_DIR}/src/platform/windows/virtual_display_sudovda.cpp")
 
-# apollo icon
+# solaris icon
 if(NOT DEFINED PROJECT_ICON_PATH)
-    set(PROJECT_ICON_PATH "${CMAKE_SOURCE_DIR}/apollo.ico")
+    set(PROJECT_ICON_PATH "${CMAKE_SOURCE_DIR}/src_assets/common/assets/web/public/images/solaris.ico")
 endif()
 
 list(APPEND SUNSHINE_DEFINITIONS PROJECT_APP_USER_MODEL_ID="${WINDOWS_APP_USER_MODEL_ID}")
@@ -129,10 +129,16 @@ function(sunshine_add_windows_versioninfo target_name)
     set(_rc_file "${SUNSHINE_WINDOWS_VERSIONINFO_DIR}/${_target_id}_versioninfo.rc")
 
     if(NOT TARGET "${_rc_target}")
-        set(_versioninfo_file_description "${target_name}")
-        set(_versioninfo_internal_name "${target_name}")
-        set(_versioninfo_original_filename "${target_name}.exe")
-        set(_versioninfo_product_name "${target_name}")
+        get_target_property(_target_output_name "${target_name}" OUTPUT_NAME)
+        if(_target_output_name AND NOT _target_output_name STREQUAL "_target_output_name-NOTFOUND")
+            set(_display_name "${_target_output_name}")
+        else()
+            set(_display_name "${target_name}")
+        endif()
+        set(_versioninfo_file_description "Solaris (${_display_name})")
+        set(_versioninfo_internal_name "${_display_name}")
+        set(_versioninfo_original_filename "${_display_name}.exe")
+        set(_versioninfo_product_name "Solaris")
         configure_file(
             "${CMAKE_SOURCE_DIR}/src/platform/windows/tool_version.rc.in"
             "${_rc_file}"
