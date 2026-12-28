@@ -1,0 +1,560 @@
+{
+  "ui": {
+    "app": {
+      "connecting": "Conectando ao host Solaris...",
+      "skip_to_content": "Ir para o conteúdo principal"
+    },
+    "auth": {
+      "credentials_required": "Digite um usuário e uma senha.",
+      "login_description": "Entre para gerenciar este host Solaris.",
+      "security_note": "Esta página é servida localmente pelo seu PC. Suas credenciais não saem da sua rede.",
+      "setup_description": "Crie a conta de administrador para gerenciar transmissões e dispositivos pareados."
+    },
+    "common": {
+      "confirm": "Confirmar",
+      "working": "Processando..."
+    },
+    "status": {
+      "needs_attention": "Precisa de atenção",
+      "ready": "Pronto",
+      "streaming": "Transmitindo"
+    },
+    "nav": {
+      "api_tokens": "Tokens de API",
+      "browser_stream": "Stream no Navegador",
+      "devices": "Dispositivos",
+      "integrations": "Integrações",
+      "library": "Aplicativos",
+      "logs": "Logs",
+      "maintenance": "Manutenção",
+      "overview": "Início",
+      "stats": "Estatísticas",
+      "settings": "Qualidade & Rede"
+    },
+    "shell": {
+      "appearance": "Aparência",
+      "brand_overview": "Visão geral do Solaris",
+      "change_theme": "Tema: {theme}. Alterar tema",
+      "classic_interface": "Interface clássica",
+      "close_navigation": "Fechar navegação",
+      "collapse_navigation": "Recolher menu",
+      "expand_navigation": "Expandir menu",
+      "host_console": "Console do Host",
+      "host_status": "Status do Host",
+      "manage": "Gerenciar",
+      "monitor": "Monitorar",
+      "open_navigation": "Abrir navegação",
+      "primary_navigation": "Navegação principal",
+      "refresh_host_status": "Atualizar status do host",
+      "theme": "Tema: {theme}",
+      "theme_auto": "Sistema",
+      "theme_dark": "Escuro",
+      "theme_light": "Claro",
+      "workspace": "Principal"
+    },
+    "overview": {
+      "actions": {
+        "addApplication": "Adicionar aplicativo",
+        "checkUpdates": "Verificar atualizações",
+        "manage": "Gerenciar",
+        "manageDevices": "Gerenciar dispositivos",
+        "openLibrary": "Abrir aplicativos",
+        "openLogs": "Abrir logs",
+        "openStats": "Abrir estatísticas",
+        "pairDevice": "Parear dispositivo",
+        "reportBug": "Reportar erro",
+        "reviewSetup": "Revisar configuração",
+        "startBrowserStream": "Stream no navegador",
+        "useLegacyWebUi": "Usar WebUI clássica",
+        "viewAll": "Ver tudo",
+        "viewDetails": "Ver detalhes"
+      },
+      "activeSessions": {
+        "one": "{count} sessão ativa.",
+        "other": "{count} sessões ativas."
+      },
+      "additionalDataUnavailable": "Alguns dados extras estão indisponíveis",
+      "attention": "Atenção",
+      "currentApplication": "Aplicativo em execução",
+      "description": "Resumo rápido do seu PC para streaming.",
+      "devices": {
+        "allowed": {
+          "one": "{count} dispositivo autorizado a conectar",
+          "other": "{count} dispositivos autorizados a conectar"
+        },
+        "connected": {
+          "one": "{count} conectado agora",
+          "other": "{count} conectados agora"
+        },
+        "emptyDescription": "Pareie seu PS5, celular ou TV Stick usando o PIN ao lado.",
+        "emptyTitle": "Nenhum dispositivo pareado",
+        "title": "Dispositivos pareados"
+      },
+      "graphics": "Placa de vídeo (GPU)",
+      "hardwareUnavailable": "Detalhes de hardware indisponíveis",
+      "hostDetails": "Detalhes do PC",
+      "hostLoad": {
+        "description": "Uso atual de CPU e memória. Atualiza a cada 10 segundos.",
+        "memoryInUse": "{used} de {total} em uso",
+        "staleDescription": "Exibindo última leitura disponível.",
+        "title": "Desempenho do Host",
+        "unavailableDescription": "Atualize para solicitar uma nova leitura.",
+        "unavailableTitle": "Métricas indisponíveis"
+      },
+      "installedVersion": "Versão instalada",
+      "library": {
+        "configured": {
+          "one": "{count} aplicativo configurado",
+          "other": "{count} aplicativos configurados"
+        },
+        "emptyDescription": "Adicione Desktop, Playnite ou jogos para aparecerem nos clientes.",
+        "emptyTitle": "Biblioteca vazia",
+        "title": "Aplicativos",
+        "unnamedApplication": "Aplicativo sem nome"
+      },
+      "loadingReadiness": "Carregando status do host",
+      "memory": "Memória",
+      "notUpdated": "Ainda não atualizado",
+      "processor": "Processador",
+      "quickActions": {
+        "devices": "Conectar dispositivos",
+        "devicesDetail": "Gerencie celulares, PS5 e TV Sticks pareados.",
+        "library": "Gerenciar aplicativos",
+        "libraryDetail": "Escolha Desktop, Playnite e jogos disponíveis.",
+        "settings": "Qualidade & Rede",
+        "settingsDetail": "Ajuste codecs, encoder da GPU e display virtual.",
+        "title": "Acesso rápido"
+      },
+      "readiness": {
+        "attention": "Precisa de atenção",
+        "hostStatus": "Status do Host",
+        "ready": "Pronto para transmitir",
+        "readyDetail": "Conecte usando Eclipse no PS5, Android ou TV Stick.",
+        "remoteSessionActive": "Uma sessão remota está ativa.",
+        "streaming": "Transmitindo agora"
+      },
+      "refreshing": "Atualizando",
+      "remoteStream": "Stream remoto",
+      "sessions": "Sessões",
+      "support": "Ajuda & atualizações",
+      "title": "Início",
+      "unavailable": "Indisponível",
+      "updated": "Atualizado às {time}",
+      "warnings": {
+        "blockedDevices": {
+          "detail": "Libere ao menos um dispositivo pareado antes de transmitir.",
+          "title": "Todos os dispositivos estão bloqueados"
+        },
+        "encoderProbe": {
+          "detail": "A última verificação de encoder falhou. Confira os logs se o stream não iniciar.",
+          "title": "Falha na verificação do encoder"
+        },
+        "hostLoad": {
+          "detail": "Uso de CPU ou GPU acima de {threshold}%. A qualidade pode oscilar.",
+          "title": "Uso do PC muito alto"
+        },
+        "noDevices": {
+          "detail": "Pareie um dispositivo usando o código PIN.",
+          "title": "Nenhum dispositivo pareado"
+        },
+        "paused": {
+          "detail": "{app} continua aberto sem cliente conectado.",
+          "title": "Aplicativo ainda em execução"
+        }
+      }
+    },
+    "pair": {
+      "action": {
+        "approve": "Autorizar dispositivo",
+        "approving": "Autorizando...",
+        "back_to_devices": "Voltar para dispositivos",
+        "pair_another": "Parear outro",
+        "view_devices": "Ver dispositivos"
+      },
+      "alert": {
+        "failed": "Falha ao parear",
+        "paired": "Dispositivo pareado"
+      },
+      "error": {
+        "name_required": "Digite um nome para identificar este dispositivo.",
+        "pin_invalid": "Digite o PIN de 1 a 4 dígitos exibido no cliente.",
+        "pin_rejected": "Nenhum pedido pendente aceitou esse PIN. Inicie o pareamento no Eclipse e tente de novo.",
+        "submit": "Não foi possível parear o dispositivo."
+      },
+      "form": {
+        "description": "O nome aparecerá na lista de dispositivos e sessões.",
+        "name_helper": "Escolha um nome fácil de reconhecer depois.",
+        "name_placeholder": "PS5 da Sala",
+        "pin_helper": "Digite até 4 dígitos.",
+        "pin_label": "PIN do Cliente",
+        "pin_placeholder": "0000",
+        "pin_submit_as": "Será enviado como {pin}",
+        "title": "Autorizar cliente"
+      },
+      "notice": {
+        "connected": "{name} já pode conectar neste host."
+      },
+      "page": {
+        "description": "Autorize seu PS5, celular ou TV Stick digitando o PIN exibido na tela.",
+        "local_approval": "Aprovação local",
+        "title": "Parear dispositivo"
+      },
+      "privacy": "O PIN é enviado apenas localmente para este host Solaris."
+    },
+    "settings": {
+      "categories": {
+        "audio": {
+          "description": "Captura de áudio e silenciamento do PC.",
+          "label": "Áudio"
+        },
+        "display": {
+          "description": "Display virtual, monitor alvo, resolução e HDR.",
+          "label": "Telas & Display"
+        },
+        "everyday": {
+          "description": "Ajustes principais do dia a dia: display virtual, áudio e suavidade.",
+          "label": "Uso diário"
+        },
+        "files": {
+          "description": "Caminhos de certificados e arquivos do serviço.",
+          "label": "Arquivos & certificados"
+        },
+        "host": {
+          "description": "Identidade do PC, retenção de histórico e métricas.",
+          "label": "Host & diagnóstico"
+        },
+        "input": {
+          "description": "Teclado, mouse, controle, toque e resposta.",
+          "label": "Controles & entrada"
+        },
+        "network": {
+          "description": "Portas, criptografia, acesso local e origens confiáveis.",
+          "label": "Rede & segurança"
+        },
+        "pacing": {
+          "description": "Método de captura, limitador e controle fino de frames.",
+          "label": "Captura avançada"
+        },
+        "video": {
+          "description": "Encoder da GPU, codecs permitidos e bitrate.",
+          "label": "Vídeo & qualidade"
+        }
+      },
+      "description": "Configure o encoder do seu PC e os codecs oferecidos para os clientes.",
+      "discard": "Descartar",
+      "loading": "Carregando configurações...",
+      "reload": "Recarregar",
+      "restart": "Reiniciar Solaris",
+      "restart_now": "Reiniciar agora",
+      "restart_required": "Reinicialização necessária",
+      "save": "Salvar alterações",
+      "saving": "Salvando...",
+      "search": "Buscar configuração",
+      "search_results": "Resultados da busca",
+      "title": "Qualidade & Rede",
+      "unsaved_many": "{count} alterações pendentes",
+      "unsaved_one": "1 alteração pendente"
+    },
+    "solaris": {
+      "brand_name": "Solaris",
+      "brand_tagline": "Eclipse Host",
+      "mode": {
+        "simple": "Modo Simples",
+        "advanced": "Modo Avançado",
+        "advanced_label": "Modo Avançado",
+        "advanced_hint": "Exibir flags avançadas (AMF/NVENC/FFmpeg) e ferramentas do sistema",
+        "open_advanced": "Abrir ajustes técnicos avançados",
+        "back_to_simple": "Ocultar ajustes técnicos avançados"
+      },
+      "net_helper": {
+        "title": "Eclipse Network Helper",
+        "running": "UDP {port} ativo",
+        "inactive": "UDP {port} inativo",
+        "description": "Responde automaticamente ao \"Testar rede\" do Eclipse PS5 e Android."
+      },
+      "quick_pin": {
+        "title": "Parear novo dispositivo",
+        "description": "Digite o PIN de 4 dígitos exibido no PS5, celular Android ou TV Stick.",
+        "pin_label": "PIN de 4 dígitos",
+        "pin_placeholder": "4829",
+        "name_label": "Nome do dispositivo",
+        "name_placeholder": "PS5 Sala / Celular",
+        "submit": "Autorizar dispositivo",
+        "submitting": "Autorizando...",
+        "success": "{name} pareado com sucesso! Pronto para conectar.",
+        "invalid_pin": "Digite um PIN de 1 a 4 dígitos.",
+        "error": "Nenhum cliente aguardando esse PIN. Abra o Eclipse no dispositivo primeiro."
+      },
+      "host_quality": {
+        "title": "Qualidade do Host & Codecs",
+        "subtitle": "Lembre-se: quem escolhe resolução, FPS e bitrate é o cliente (PS5, celular, TV Stick). Aqui você define como o PC codifica e quais codecs ficam disponíveis.",
+        "profile_title": "Perfil do Encoder da GPU",
+        "profiles": {
+          "quality_4k": {
+            "title": "Qualidade 4K (Recomendado)",
+            "desc": "Imagem nítida para TV 4K / PS5 com ótima estabilidade."
+          },
+          "low_latency": {
+            "title": "120 FPS Baixa Latência",
+            "desc": "Prioriza velocidade máxima do encoder sem fila extra."
+          },
+          "wifi_safe": {
+            "title": "Celular / Wi-Fi Equilibrado",
+            "desc": "Entrega estável para smartphones, Fire Stick e Realme Stick."
+          }
+        },
+        "codecs_title": "Codecs Permitidos (Negociados com o Cliente)",
+        "codecs": {
+          "hevc": "HEVC (H.265) & HDR10",
+          "hevc_desc": "Melhor relação qualidade/banda para PS5, TV 4K e celulares modernos.",
+          "av1": "AV1 por Hardware",
+          "av1_desc": "Codec moderno para GPUs e dispositivos compatíveis.",
+          "pyrowave": "Codec PyroWave (Baixa Latência)",
+          "pyrowave_desc": "Codec de latência ultra-baixa suportado pelo Eclipse PS5."
+        },
+        "everyday_title": "Comportamento no Dia a Dia",
+        "everyday": {
+          "virtual_display": "Display Virtual Automático",
+          "virtual_display_desc": "Cria monitor virtual na resolução exata do PS5 ou celular ao conectar.",
+          "mute_pc": "Silenciar áudio do PC durante o stream",
+          "mute_pc_desc": "O som sai apenas na TV, PS5 ou celular."
+        },
+        "save": "Aplicar ajustes do Solaris",
+        "saved": "Ajustes salvos"
+      }
+    },
+    "library": {
+      "actions": {
+        "add": "Adicionar aplicativo",
+        "editLabel": "Editar {name}",
+        "menuLabel": "Ações para {name}",
+        "moreLabel": "Mais ações para {name}",
+        "removePlaynite": "Remover entradas do Playnite",
+        "showMore": "Mostrar mais",
+        "tryAgain": "Tentar novamente"
+      },
+      "alerts": {
+        "unavailable": "Lista de aplicativos indisponível"
+      },
+      "collection": {
+        "label": "Aplicativos"
+      },
+      "command": {
+        "none": "Nenhum comando configurado"
+      },
+      "controls": {
+        "region": "Controles dos aplicativos"
+      },
+      "cover": {
+        "alt": "Capa de {name}",
+        "unavailable": "Capa indisponível",
+        "unavailableLabel": "Capa de {name} indisponível",
+        "fallbackLabel": "Imagem padrão de {name}",
+        "application": "Aplicativo",
+        "desktop": "Área de Trabalho"
+      },
+      "delete": {
+        "busy": "Excluindo",
+        "confirm": "Excluir aplicativo",
+        "description": "Remove o aplicativo da lista enviada aos clientes. Não apaga o arquivo executável do disco.",
+        "errorTitle": "Falha ao excluir",
+        "fallbackName": "aplicativo",
+        "title": "Excluir {name}?"
+      },
+      "empty": {
+        "description": "Adicione um aplicativo para disponibilizá-lo nos seus clientes Eclipse.",
+        "noMatchDescription": "Nada encontrado para “{search}”. Tente outro termo.",
+        "noMatchTitle": "Nenhum aplicativo encontrado",
+        "title": "Nenhum aplicativo cadastrado"
+      },
+      "errors": {
+        "delete": "Não foi possível excluir o aplicativo.",
+        "load": "Não foi possível carregar os aplicativos.",
+        "missingUuid": "{name} não possui UUID e não pode ser editado.",
+        "missingUuidGeneric": "Este aplicativo não possui UUID."
+      },
+      "loading": "Carregando aplicativos",
+      "page": {
+        "description": "Seus jogos e aplicativos prontos para transmitir.",
+        "title": "Aplicativos"
+      },
+      "progress": {
+        "shown": "{visible} de {total} exibidos"
+      },
+      "providers": {
+        "custom": "Personalizado",
+        "managed": "Gerenciado ({provider})"
+      },
+      "result": {
+        "many": "{count} aplicativos",
+        "one": "{count} aplicativo"
+      },
+      "search": {
+        "clear": "Limpar busca",
+        "label": "Buscar aplicativos",
+        "placeholder": "Buscar aplicativos"
+      },
+      "selection": {
+        "clear": "Limpar seleção",
+        "count": "{count} selecionado(s)",
+        "escapeHint": "Pressione Esc para limpar a seleção.",
+        "selected": "Selecionado"
+      },
+      "sort": {
+        "configured": "Ordem configurada",
+        "label": "Ordenar aplicativos",
+        "nameAsc": "Nome, A a Z",
+        "nameDesc": "Nome, Z a A",
+        "provider": "Origem"
+      },
+      "unnamed": "Aplicativo sem nome",
+      "view": {
+        "grid": "Grade",
+        "label": "Visualização",
+        "list": "Lista"
+      }
+    },
+    "devices": {
+      "action": {
+        "disconnect_named": "Desconectar {name}",
+        "pair": "Parear dispositivo",
+        "pair_indefinite": "Parear dispositivo",
+        "refreshing": "Atualizando",
+        "save": "Salvar dispositivo",
+        "saving": "Salvando",
+        "unpair": "Remover pareamento",
+        "unpair_named": "Remover {name}",
+        "working": "Processando"
+      },
+      "alert": {
+        "action_failed": "Falha na ação do dispositivo",
+        "updated": "Lista de dispositivos atualizada"
+      },
+      "confirm": {
+        "disconnect_description": "A transmissão ativa deste dispositivo será encerrada, mas ele continuará pareado.",
+        "disconnect_label": "Desconectar stream",
+        "disconnect_title": "Desconectar {name}?",
+        "generic_title": "Confirmar ação",
+        "unpair_label": "Remover dispositivo"
+      },
+      "count": {
+        "blocked": "{count} bloqueado(s)",
+        "offline": "{count} offline",
+        "streaming": "{count} transmitindo"
+      },
+      "editor": {
+        "allow_stream": "Permitir que este dispositivo transmita",
+        "blocking_help": "Bloquear mantém o pareamento salvo, mas recusa novas conexões.",
+        "common_display_summary": "Modo de tela virtual padrão: {mode}; layout: {layout}.",
+        "custom_settings": "Ajustes personalizados",
+        "display_description": "Use a configuração padrão do host ou defina uma tela específica para este cliente.",
+        "display_mode_invalid": "Use LARGURAxALTURAxFPS, por exemplo 1920x1080x60.",
+        "display_override": "Usar configuração de tela específica para este cliente",
+        "hdr_description": "Aplica calibração HDR e apresentação de tela virtual para este dispositivo.",
+        "hdr_peak_description": "Define pico de brilho manual para HDR ou deixa automático.",
+        "hdr_profile_description": "O driver de tela virtual do Solaris preserva automaticamente os perfis HDR do Windows.",
+        "name_helper": "Use um nome fácil de reconhecer (ex: PS5 Sala, Celular).",
+        "no_displays": "Nenhum monitor informado pelo host",
+        "no_hdr_profiles": "Nenhum perfil de cor HDR instalado",
+        "physical_display_description": "Escolha o monitor físico do PC para este cliente.",
+        "permissions_description": "Defina o que este cliente Eclipse pode fazer no PC.",
+        "permissions_title": "Permissões do cliente",
+        "prefer_10bit_description": "Quando o cliente pedir HDR, envia SDR de 10 bits (requer HEVC ou AV1 Main10).",
+        "route_target": "Direcionar cliente para",
+        "sections": {
+          "display": "Tela e roteamento",
+          "hdr": "HDR e apresentação",
+          "identity": "Identidade e permissões",
+          "commands": "Comandos do cliente"
+        },
+        "title": "Editar dispositivo",
+        "use_common_value": "Usar padrão do host: {value}",
+        "allow_sleep": "Permitir que este dispositivo suspenda o PC",
+        "allow_sleep_description": "Permissão separada para suspender o PC quando não houver aplicativos ou streams ativos.",
+        "commands_description": "Execute comandos personalizados ao conectar ou desconectar este dispositivo.",
+        "commands_empty": "Nenhum comando configurado para este cliente.",
+        "remove_command": "Remover comando"
+      },
+      "common_settings_title": "Ajustes gerais indisponíveis",
+      "common_settings_unavailable": "Não foi possível carregar os ajustes gerais do host.",
+      "empty": {
+        "description": "Inicie o pareamento no Eclipse (PS5, celular ou TV Stick) e digite o PIN para autorizar.",
+        "filtered_description": "Tente outro nome ou ID.",
+        "filtered_title": "Nenhum dispositivo correspondente",
+        "title": "Nenhum dispositivo pareado"
+      },
+      "error": {
+        "action": "Não foi possível concluir a ação no dispositivo.",
+        "conflict": "Este dispositivo mudou enquanto estava sendo editado. Atualize e tente novamente.",
+        "list_rejected": "O host não conseguiu listar os dispositivos pareados.",
+        "load": "Não foi possível carregar os dispositivos pareados.",
+        "name_required": "O nome do dispositivo não pode ficar vazio.",
+        "partial_update": "Nem todos os ajustes foram salvos. Atualize e tente novamente.",
+        "unpair_rejected": "O host não removeu o pareamento deste dispositivo."
+      },
+      "filters": {
+        "aria_label": "Filtros de dispositivos",
+        "result_count": "{shown} de {total} dispositivo | {shown} de {total} dispositivos",
+        "search_label": "Buscar dispositivos",
+        "search_placeholder": "Nome ou ID do dispositivo",
+        "status_all": "Todos os dispositivos",
+        "sort_label": "Ordenar por"
+      },
+      "last_seen": {
+        "active_now": "Ativo agora",
+        "never": "Nunca visto"
+      },
+      "list": {
+        "aria_label": "Dispositivos pareados"
+      },
+      "loading": {
+        "aria_label": "Carregando dispositivos pareados"
+      },
+      "notice": {
+        "disconnected": "{name} desconectado.",
+        "unpaired": "Pareamento de {name} removido.",
+        "updated": "{name} atualizado."
+      },
+      "page": {
+        "description": "Pareie seus dispositivos e controle quem pode transmitir deste PC.",
+        "title": "Dispositivos"
+      },
+      "status": {
+        "blocked": "Bloqueado",
+        "streaming": "Transmitindo"
+      },
+      "unpair_all": {
+        "action": "Remover todos os dispositivos",
+        "title": "Remover todos os dispositivos?",
+        "description": "Todos os clientes perderão acesso e precisarão parear novamente.",
+        "success": "Todos os dispositivos foram removidos."
+      },
+      "layout": {
+        "title": "Organizar telas dos clientes",
+        "description": "Defina a posição das telas estendidas e Monitor Remoto."
+      }
+    }
+  },
+  "index": {
+    "display_recovery": {
+      "title": "Recuperação de monitor",
+      "description": "Se a tela do PC ficar preta após transmitir, encerre a tela virtual para recuperar o monitor físico.",
+      "action": "Encerrar tela virtual",
+      "working": "Recuperando monitores…",
+      "introduction_title": "Como recuperar a tela do seu PC",
+      "introduction": "Antes da primeira transmissão, lembre-se deste botão. Se uma tela virtual travar ou o layout salvo não voltar, abra este painel de outro dispositivo e clique em Encerrar tela virtual. O Solaris removerá as telas virtuais e reativará seu monitor físico.",
+      "dismiss": "Entendi",
+      "confirm_title": "Encerrar telas virtuais e recuperar seu monitor?",
+      "confirm_description": "Isso encerra imediatamente todas as telas virtuais do Solaris. Streams que estiverem usando-as perderão vídeo. O Solaris tentará restaurar o layout físico salvo ou ativar um monitor físico conectado.",
+      "failed": "Não foi possível confirmar o encerramento da tela virtual. Confira os logs e tente novamente.",
+      "restored": "Telas virtuais encerradas e layout do monitor físico restaurado.",
+      "recovered": "Telas virtuais encerradas e monitor físico ativo.",
+      "without_restore": "Telas virtuais encerradas, mas não foi possível confirmar o retorno do monitor físico. Verifique se o cabo/monitor está ligado.",
+      "requested": "Solicitado encerramento das telas virtuais e recuperação do monitor físico."
+    }
+  },
+  "pin": {
+    "allow_client_commands": "Permitir comandos do cliente",
+    "allow_client_commands_desc": "Permite executar os comandos de conexão e desconexão configurados neste dispositivo."
+  }
+}

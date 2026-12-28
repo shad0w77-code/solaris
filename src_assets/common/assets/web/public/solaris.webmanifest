@@ -1,0 +1,20 @@
+{
+  "id": "/v2/",
+  "name": "Solaris",
+  "short_name": "Solaris",
+  "description": "Solaris — Eclipse Host de baixa latência",
+  "start_url": "/v2/",
+  "scope": "/v2/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#080D18",
+  "theme_color": "#080D18",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/v2/images/solaris.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ]
+}
