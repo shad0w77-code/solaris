@@ -56,40 +56,45 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      - name: Export Node.js and .NET paths for MSYS2
+        run: |
+          $nodeDir = Split-Path (Get-Command node).Source
+          $dotnetExe = (Get-Command dotnet).Source
+          "NODEJS_PATH=$nodeDir" >> $env:GITHUB_ENV
+          "DOTNET_PATH=$dotnetExe" >> $env:GITHUB_ENV
+          Write-Host "NODEJS_PATH=$nodeDir"
+          Write-Host "DOTNET_PATH=$dotnetExe"
+
       - name: Setup MSYS2 UCRT64
         uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
           update: true
+          cache: true
           path-type: inherit
           install: >-
-            mingw-w64-ucrt-x86_64-toolchain
-            mingw-w64-ucrt-x86_64-cmake
-            mingw-w64-ucrt-x86_64-ninja
-            mingw-w64-ucrt-x86_64-pkgconf
+            git
             mingw-w64-ucrt-x86_64-boost
-            mingw-w64-ucrt-x86_64-curl
+            mingw-w64-ucrt-x86_64-ccache
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-cppwinrt
+            mingw-w64-ucrt-x86_64-curl-winssl
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-libjpeg-turbo
+            mingw-w64-ucrt-x86_64-libpng
+            mingw-w64-ucrt-x86_64-libwebp
+            mingw-w64-ucrt-x86_64-MinHook
+            mingw-w64-ucrt-x86_64-miniupnpc
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-nlohmann-json
+            mingw-w64-ucrt-x86_64-onevpl
             mingw-w64-ucrt-x86_64-openssl
             mingw-w64-ucrt-x86_64-opus
+            mingw-w64-ucrt-x86_64-pkgconf
             mingw-w64-ucrt-x86_64-sqlite3
-            mingw-w64-ucrt-x86_64-miniupnpc
-            mingw-w64-ucrt-x86_64-minhook
-            mingw-w64-ucrt-x86_64-nlohmann-json
-            mingw-w64-ucrt-x86_64-vulkan-loader
+            mingw-w64-ucrt-x86_64-tools
             mingw-w64-ucrt-x86_64-vulkan-headers
-            mingw-w64-ucrt-x86_64-glslang
-            mingw-w64-ucrt-x86_64-shaderc
             mingw-w64-ucrt-x86_64-zlib
-            mingw-w64-ucrt-x86_64-ccache
-            mingw-w64-ucrt-x86_64-onevpl
-            mingw-w64-ucrt-x86_64-libidn2
-            mingw-w64-ucrt-x86_64-nghttp2
-            mingw-w64-ucrt-x86_64-nghttp3
-            mingw-w64-ucrt-x86_64-ngtcp2
-            mingw-w64-ucrt-x86_64-brotli
-            mingw-w64-ucrt-x86_64-zstd
-            mingw-w64-ucrt-x86_64-libssh2
-            mingw-w64-ucrt-x86_64-libpsl
 
       - name: Stage TrueHDR runtime (best-effort)
         env:
@@ -132,6 +137,11 @@ jobs:
           BUILD_VERSION: '1.0.0'
         run: |
           set -euo pipefail
+          NODE_U="$(cygpath -u "$NODEJS_PATH")"
+          DOTNET_M="$(cygpath -m "$DOTNET_PATH")"
+          NPM_M="$(cygpath -m "$NODEJS_PATH/npm.cmd")"
+          ZLIB_M="$(cygpath -m /ucrt64/bin/zlib1.dll)"
+          export PATH="${NODE_U}:$PATH"
           cmake -B build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DBUILD_VERSION=1.0.0 \
@@ -141,18 +151,23 @@ jobs:
             -DSUNSHINE_ENABLE_WEBRTC=OFF \
             -DSUNSHINE_ENABLE_TRAY=ON \
             -DSUNSHINE_ENABLE_PYROWAVE=ON \
+            -DSUNSHINE_ASSETS_DIR=assets \
+            -DSUNSHINE_DOTNET_EXECUTABLE="$DOTNET_M" \
+            -DSUNSHINE_NPM_EXECUTABLE="$NPM_M" \
             -DBUILD_SUNSHINE_VIRTUAL_DISPLAY_DRIVER=OFF \
             -DBUILD_VIRTUALDISPLAY_PROBE=OFF \
             -DBUILD_VIRTUALDISPLAY_TOOLS=OFF \
             -DBUILD_VIRTUALDISPLAY_VULKAN_LAYER=OFF \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache \
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
-            -DZLIB="C:/msys64/ucrt64/bin/zlib1.dll"
+            -DZLIB="$ZLIB_M"
 
       - name: Build Solaris binaries, tools, Playnite plugin, and WebUI
         shell: msys2 {0}
         run: |
           set -euo pipefail
+          NODE_U="$(cygpath -u "$NODEJS_PATH")"
+          export PATH="${NODE_U}:$PATH"
           cmake --build build --target \
             sunshine \
             web_ui \
