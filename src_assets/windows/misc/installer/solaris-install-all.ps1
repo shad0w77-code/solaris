@@ -111,10 +111,22 @@ if (-not $SkipDrivers) {
 
     $vhfInf = Join-Path $InstallDir 'drivers\vhf-gamepad\driver\VibeshineVhfGamepad.inf'
     $vhfScript = Join-Path $InstallDir 'drivers\vhf-gamepad\install.ps1'
+    $vhfLock = Join-Path $InstallDir 'drivers\vhf-gamepad\release-lock.json'
     if ((Test-Path $vhfScript) -and (Test-Path $vhfInf)) {
         Write-Step 'Instalando driver DualSense nativo (VHF Gamepad)...'
         try {
-            & $vhfScript
+            $thumb = ''
+            if (Test-Path $vhfLock) {
+                $lockObj = Get-Content $vhfLock -Raw | ConvertFrom-Json
+                if ($lockObj.catalog_signer_thumbprint) {
+                    $thumb = "$($lockObj.catalog_signer_thumbprint)".Trim()
+                }
+            }
+            if ($thumb) {
+                & $vhfScript -AllowLocalTestCertificate 1 -AllowLocalGamepadCertificateTrust 1 -ConsentCertificateThumbprint $thumb
+            } else {
+                & $vhfScript
+            }
         } catch {
             Write-Warning "Falha ao instalar driver VHF DualSense: $_"
         }
@@ -287,6 +299,18 @@ try {
     Start-Service SolarisService -ErrorAction SilentlyContinue
 }
 Start-Sleep -Seconds 3
+
+# 6b) Register and start the orange Solaris tray icon helper (solaris-net-helper.exe)
+$trayExe = Join-Path $InstallDir 'tools\solaris-net-helper.exe'
+if (Test-Path $trayExe) {
+    Write-Step 'Ativando icone do Solaris na barra de tarefas...'
+    try {
+        Set-ItemProperty -Path 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'Solaris' -Value "`"$trayExe`""
+        Start-Process -FilePath $trayExe -WorkingDirectory $InstallDir
+    } catch {
+        Write-Warning "Nao foi possivel iniciar o icone na barra de tarefas: $_"
+    }
+}
 
 # 7) Create Desktop and Start Menu shortcuts
 Write-Step 'Criando atalhos do Solaris...'
